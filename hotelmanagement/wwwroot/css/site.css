@@ -1,0 +1,118 @@
+/* ======================================= */
+/* 1. GLOBAL RESETS & BODY STYLES (REQUIRED) */
+/* ======================================= */
+
+/* Basic reset to standardize how elements look across browsers */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Makes padding and border NOT increase element size */
+}
+
+/* Sets the full-page background image */
+body {
+    background-image: url('/images/pick.jpg');
+    background-size: cover; /* Ensures image covers the whole screen */
+    background-position: center center; /* Centers the image */
+    background-attachment: fixed; /* Keeps the image fixed when scrolling */
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: #333; /* Default text color */
+    font-family: Arial, sans-serif; /* Basic font */
+}
+
+
+/* ======================================= */
+/* 2. LAYOUT & CONTAINER STYLES (REQUIRED) */
+/* ======================================= */
+
+/* Style for Bootstrap's main content wrapper */
+.container {
+    /* THIS IS THE CRITICAL FIX: Ensures the container is transparent! */
+    background-color: transparent;
+    /* Standard Bootstrap container properties (adjust max-width if needed) */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px; /* Add some side padding */
+}
+
+/* Makes main structural elements transparent */
+header, main, footer {
+    background-color: transparent;
+}
+
+
+/* ======================================= */
+/* 3. HERO SECTION & FORM (Initial Design) */
+/* ======================================= */
+
+/* Styles for the section containing "Welcome to Hotel Management" */
+.hero-section {
+    background: transparent; /* Ensures image shows through */
+    height: 70vh; /* Gives it height to show the background image */
+    display: flex;
+    align-items: center; /* Vertically centers content */
+    justify-content: center;
+    text-align: center;
+    padding-top: 50px;
+}
+
+    .hero-section h1 {
+        color: white; /* Text color over the image */
+        font-size: 3.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Adds shadow for readability */
+    }
+
+/* Style for the Check Availability form card */
+.booking-box {
+    /* Use a semi-transparent white box for the form for readability */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: #333; /* Darker text inside the form */
+}
+
+
+/* ======================================= */
+/* 4. ROOMS SECTION (Initial Design) */
+/* ======================================= */
+
+.rooms-section {
+    padding: 50px 0;
+    /* Ensure this section does not block the background image */
+    background-color: transparent;
+}
+
+/* Style for individual room cards to keep them readable */
+.card {
+    background: #fff; /* Solid white background for room details */
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+nav {
+    background-color: violet;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+}
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 12px;
+        font-weight: bold;
+    }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+    nav div:first-child {
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+    }

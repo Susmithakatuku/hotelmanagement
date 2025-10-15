@@ -1,0 +1,29 @@
+﻿b /* --- IN wwwroot/css/site.css (or style.css) --- */
+body {
+    /* Set your new full-page background image */
+    background-image: url('/images/pick.jpg');
+    /* Critical properties for full-page coverage */
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+grand-Coast{
+    background-color: #4B0082; /* dark violet */
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.upper-footer {
+    background-color: violet;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}

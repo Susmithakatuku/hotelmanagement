@@ -1,0 +1,103 @@
+﻿@{
+    Layout = "_Layout";  // Make sure _Layout.cshtml exists in Views/Shared
+}
+
+<!-- Hero Section -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="~/css/site.css" />
+    </head>
+<body>
+    <section class="d-flex flex-column justify-content-center align-items-center text-center text-white"
+             style="background-image: url('/images/pick.jpg'); background-size: cover; background-position: center; min-height: 100vh;">
+
+        <!-- Welcome Text -->
+        <div style="background-color: white;">
+            <h1 style="text-align:center; color:white;">Welcome to Hotel Management</h1>
+            <p style="background-color: white;">Your luxury escape awaits. Book the best rooms in minutes.</p>
+        </div>
+
+
+        <!-- White Booking Box -->
+        <div style="background-color: white; padding: 30px 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); max-width: 900px; width: 100%;">
+            <h4 class="mb-3">Check Availability</h4>
+            <form class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label">Room</label>
+                    <select class="form-select">
+                        <option selected>Select a room</option>
+                        <option value="1">Single Room</option>
+                        <option value="2">Deluxe Room</option>
+                        <option value="3">Suite</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Check-in</label>
+                    <input type="date" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Check-out</label>
+                    <input type="date" class="form-control">
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Guests</label>
+                    <input type="number" class="form-control" min="1" placeholder="1">
+                </div>
+
+                <div class="col-md-1 d-grid align-self-end">
+                    <button type="submit" class="btn btn-warning mt-2">Check</button>
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- Available Rooms Section -->
+    <section class="rooms-section py-5" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2 class="text-center mb-4">Available Rooms</h2>
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="/images/room1.jpg" class="card-img-top" alt="Single Room">
+                        <div class="card-body">
+                            <h5 class="card-title">Single Room</h5>
+                            <p class="card-text">Cozy room for solo travelers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="/images/room2.jpg" class="card-img-top" alt="Deluxe Room">
+                        <div class="card-body">
+                            <h5 class="card-title">Deluxe Room</h5>
+                            <p class="card-text">Spacious and modern comfort.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <img src="/images/room3.jpg" class="card-img-top" alt="Luxury Suite">
+                        <div class="card-body">
+                            <h5 class="card-title">Luxury Suite</h5>
+                            <p class="card-text">Premium amenities and views.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+

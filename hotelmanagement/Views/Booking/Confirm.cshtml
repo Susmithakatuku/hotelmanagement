@@ -1,0 +1,12 @@
+﻿@model hotelmanagement.Models.Booking
+
+<h2>Booking Confirmed!</h2>
+
+<p>Booking ID: @Model.BookingId</p>
+<p>Room ID: @Model.RoomId</p>
+<p>User ID: @Model.UserId</p>
+<p>Check-In: @Model.CheckIn.ToShortDateString()</p>
+<p>Check-Out: @Model.CheckOut.ToShortDateString()</p>
+<p>Total Amount: @Model.TotalAmount</p>
+
+<a href="/Room/List">Back to Rooms</a>

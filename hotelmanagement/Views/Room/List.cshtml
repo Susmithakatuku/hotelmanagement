@@ -1,0 +1,27 @@
+﻿
+
+
+@model IEnumerable<hotelmanagement.Models.Room>
+
+<h2>Available Rooms</h2>
+
+<table>
+    <tr>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Book</th>
+    </tr>
+
+    @foreach (var room in Model)
+    {
+        <tr>
+            <td>@room.RoomType</td>
+            <td>@room.Price</td>
+            <td>@room.Status</td>
+            <td>
+                <a href="/Booking/Create?roomId=@room.RoomId">Book</a>
+            </td>
+        </tr>
+    }
+</table>

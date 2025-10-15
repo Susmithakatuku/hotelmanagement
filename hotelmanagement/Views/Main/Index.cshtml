@@ -1,0 +1,94 @@
+﻿@model IEnumerable<hotelmanagement.Models.Room>
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="headline">
+            <h1 style="color:white;text-align:center ">Your luxury escape awaits</h1>
+            <a class="btn btn-secondary  btn-lg center-btn mt-3" href="/Room/List">View Available Rooms</a>
+        </div>
+
+        <div class="booking-card">
+            <h5 class="mb-3">Check Availability</h5>
+            <form method="get" asp-controller="Booking" asp-action="Create">
+               
+                
+                
+                <div class="booking-card">
+                    <h5 class="mb-3">checkavailability</h5>
+                    <form method="get" asp-controller="Booking" asp-action="Create">
+                    <label class="form-label">Room</label>
+                    <select name="roomId" class="form-select">
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var r in Model)
+                            {
+                                <option value="@r.RoomId">@r.RoomType — ₹@r.Price</option>
+                            }
+                        }
+                        else
+                        {
+                            <option value="">Select a room</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-md-6 mb-2">
+                        <label class="form-label">Check-in</label>
+                        <input type="date" name="checkIn" class="form-control" required />
+                    </div>
+                    <div class="col-12 col-md-6 mb-2">
+                        <label class="form-label">Check-out</label>
+                        <input type="date" name="checkOut" class="form-control" required />
+                    </div>
+                </div>
+
+                <button class="btn btn-primary w-100 mt-2">Check Availability</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="rooms-section">
+    <div class="container">
+        <h2 class="mb-4 text-center">Available Rooms</h2>
+
+        <div class="row g-3">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var room in Model)
+                {
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="room-card">
+                            <img src="~/images/room@(room.RoomId % 4 + 1).jpg" alt="@room.RoomType" />
+                            <div class="p-3">
+                                <h5>@room.RoomType</h5>
+                                <p class="mb-1">₹@room.Price <small class="text-muted">per night</small></p>
+                                <p class="mb-2"><strong>Status:</strong> @room.Status</p>
+                                <a class="btn btn-outline-primary btn-sm" href="/Booking/Create?roomId=@room.RoomId">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- fallback static card -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="room-card">
+                        <img src="~/images/room1.jpg" alt="Single Room" />
+                        <div class="p-3">
+                            <h5>Single Room</h5>
+                            <p class="mb-1">₹100 <small class="text-muted">per night</small></p>
+                            <a class="btn btn-outline-primary btn-sm" href="/Booking/Create?roomId=1">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

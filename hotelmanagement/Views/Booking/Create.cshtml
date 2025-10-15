@@ -1,0 +1,17 @@
+﻿@model hotelmanagement.Models.Room
+
+<h2>Book Room: @Model.RoomType</h2>
+
+<form asp-action="Create" method="post">
+    <input type="hidden" name="roomId" value="@Model.RoomId" />
+    <label>User ID:</label>
+    <input type="number" name="userId" required /><br />
+
+    <label>Check-in Date:</label>
+    <input type="date" name="checkIn" required /><br />
+
+    <label>Check-out Date:</label>
+    <input type="date" name="checkOut" required /><br />
+
+    <button type="submit">Book Room</button>
+</form>
